@@ -3,17 +3,12 @@
 namespace App;
 
 use App\DataObject\GalleryObject;
-use App\DataObject\ImageObject;
-use App\Form\ObjectGridFieldDetailForm;
 use App\Util\DataObjectUtilHelper;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CompositeField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
-use SilverStripe\Forms\GridField\GridFieldDetailForm;
-use SilverStripe\Versioned\Versioned;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 
 class GalleryPage extends \Page

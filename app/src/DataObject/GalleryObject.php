@@ -2,7 +2,7 @@
 
 namespace App\DataObject;
 
-use App\DataObject\Section\PageSection;
+use App\DataObject\Section\PageSectionObject;
 use App\GalleryPage;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
@@ -28,7 +28,7 @@ class GalleryObject extends DataObject
     private static array $has_one = [
         'Image' => Image::class,
         'GalleryPage' => GalleryPage::class,
-        'PageSection' => PageSection::class,
+        'PageSectionObject' => PageSectionObject::class,
     ];
 
     private static array $owns = [
@@ -49,7 +49,7 @@ class GalleryObject extends DataObject
     public function getCMSFields(): FieldList
     {
         $fields = parent::getCMSFields();
-        $fields->removeByName(['Sort', 'ImageObject', 'GalleryPageID']);
+        $fields->removeByName(['Sort', 'ImageObject', 'GalleryPageID', 'PageSectionObjectID']);
 
         $fields->addFieldsToTab('Root.Main', [
             TextField::create('Title', 'Titel'),

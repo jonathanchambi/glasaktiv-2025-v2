@@ -2,7 +2,7 @@
 
 namespace App\Extension;
 
-use App\DataObject\ImageObject;
+use App\DataObject\IconObject;
 use App\DataObject\PartnerObject;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
@@ -27,7 +27,6 @@ class CustomSiteConfig extends Extension
     ];
 
     private static $has_one = [
-        'FaviconImage' => Image::class,
         'HeaderImage' => Image::class,
         'CtaImage' => Image::class,
         'LogoImage' => Image::class,
@@ -35,12 +34,11 @@ class CustomSiteConfig extends Extension
 
 
     private static $has_many = [
-        'Icons' => ImageObject::class,
+        'Icons' => IconObject::class,
         'Partners' => PartnerObject::class,
     ];
 
     private static array $owns = [
-        'FaviconImage',
         'LogoImage',
         'HeaderImage'
     ];
@@ -80,7 +78,7 @@ class CustomSiteConfig extends Extension
         $uploadField = UploadField::create('LogoImage', 'Logo');
         $uploadField->setFolderName('Uploads/Logo');
         $uploadField->getValidator()->setAllowedExtensions(['jpg', 'svg', 'jpeg', 'png', 'gif']);
-        $uploadField->setAllowedMaxFileNumber(2 * 1024 * 1024);
+        //$uploadField->setAllowedMaxFileNumber(2 * 1024 * 1024);
 
         $fields->insertBefore('LogoImageSeoTitle', $uploadField);
         $fields->addFieldToTab('Root.Main', UploadField::create('Image', 'Bild'));
@@ -98,12 +96,7 @@ class CustomSiteConfig extends Extension
             TextField::create('CtaImageSeoTitle', 'Foto Kontakt Person - Alt Text / SEO-Titel')
         ]);
 
-        $uploadFaviconField = UploadField::create('FaviconImage', 'Favicon');
-        $uploadFaviconField->setFolderName('Uploads/Logo');
-        $uploadFaviconField->getValidator()->setAllowedExtensions(['jpg', 'svg', 'jpeg', 'png', 'gif']);
-        $uploadFaviconField->setAllowedMaxFileNumber(2 * 1024 * 1024);
 
-        $fields->insertBefore('Image', $uploadFaviconField);
         $fields->removeByName(['Image']);
     }
 }

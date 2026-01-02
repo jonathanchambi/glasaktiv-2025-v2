@@ -3,7 +3,7 @@
 namespace App\DataObject\Section;
 
 use App\DataObject\BaseDataObject;
-use App\DataObject\ImageObject;
+use App\DataObject\IconObject;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextareaField;
@@ -11,9 +11,9 @@ use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\SiteConfig\SiteConfig;
 
-class FeatureItem extends DataObject
+class FeatureItemObject extends DataObject
 {
-    private static $table_name = 'FeatureItem';
+    private static $table_name = 'FeatureItemObject';
 
     private static $default_sort = 'Sort ASC';
 
@@ -25,8 +25,8 @@ class FeatureItem extends DataObject
     ];
 
     private static $has_one = [
-        'PageSection' => PageSection::class,
-        'Icon' => ImageObject::class
+        'PageSectionObject' => PageSectionObject::class,
+        'Icon' => IconObject::class
     ];
 
     private static $owns = [
@@ -43,7 +43,7 @@ class FeatureItem extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Sort', 'PageSectionID', 'IconId', 'IconClass']);
+        $fields->removeByName(['Sort', 'PageSectionObjectID', 'IconId', 'IconClass']);
 
         $titleField = TextField::create('Title', 'Titel');
         $contentField = TextareaField::create('Content', 'Inhalt');
@@ -102,8 +102,6 @@ class FeatureItem extends DataObject
 
         return $fields;
     }
-
-
 
     private static $summary_fields = [
         'Title' => 'Titel',

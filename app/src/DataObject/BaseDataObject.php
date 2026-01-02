@@ -16,7 +16,7 @@ class BaseDataObject
         foreach ($imageFields as $field) {
             if ($obj->hasMethod($field)) {
                 $file = $obj->{$field}();
-                if ($file && !$file->isPublished()) {
+                if ($file && $file->hasMethod('isPublished') && !$file->isPublished()) {
                     $file->publishSingle();
                 }
             }

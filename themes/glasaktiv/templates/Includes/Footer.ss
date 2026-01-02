@@ -11,7 +11,7 @@
                 <div class="group margin-bottom-small">
                     <a href="tel:+15551234567">
                         <i class="fa-solid fa-phone-flip"></i>
-                        <span class="right">089 - 234234234</span>
+                        <span class="right">+49 (0)8123 989 220</span>
                     </a>
                 </div>
                 <div class="group margin-bottom-small">
@@ -21,9 +21,7 @@
                         </p>
                     </div>
                     <div class="right">
-                        <p class="no-margin">Lorem ipsum Lorem ipsum</p>
-                        <p class="no-margin">Lorem ipsum Lorem ipsum</p>
-                        <p class="no-margin">Lorem ipsum Lorem ipsum</p>
+                        <p class="no-margin">Grünbacherstraße 29<br>D-85452 Moosinning-<br>Eichenried </p>
                     </div>
                 </div>
 

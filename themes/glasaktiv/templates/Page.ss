@@ -8,7 +8,6 @@
 
         <title><% if $MetaTitle %>$MetaTitle<% else %>$Title<% end_if %> | $SiteConfig.Title</title>
 
-
         <% if $MetaDescription %>
             <meta name="description" content="$MetaDescription">
         <% end_if %>
@@ -28,17 +27,17 @@
         <% end_if %>
 
         <% if $OpenGraphTitle %>
-            <meta property="og:title" content="$OpenGraphTitle">
+            <!--<meta property="og:title" content="$OpenGraphTitle">-->
         <% end_if %>
         <% if $OpenGraphDescription %>
-            <meta property="og:description" content="$OpenGraphDescription">
+            <!--<meta property="og:description" content="$OpenGraphDescription">-->
         <% end_if %>
         <% if $OpenGraphImage %>
-            <meta property="og:image" content="$OpenGraphImage.Link">
+            <!--<meta property="og:image" content="$OpenGraphImage.Link">-->
         <% end_if %>
 
         <% if $TwitterCardType %>
-            <meta name="twitter:card" content="$TwitterCardType">
+            <!--<meta name="twitter:card" content="$TwitterCardType">-->
         <% end_if %>
         $Requirements
 

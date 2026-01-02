@@ -2,7 +2,7 @@
 
 namespace App\DataObject;
 
-use App\DataObject\Section\PageSection;
+use App\DataObject\Section\PageSectionObject;
 use App\GalleryPage;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Assets\Image;
@@ -48,9 +48,12 @@ class PartnerObject extends DataObject
         $fields = parent::getCMSFields();
         $fields->removeByName(['Sort', 'Image']);
 
+        $uploadField = UploadField::create('Image', 'Bild');
+        $uploadField->setFolderName('Uploads/Partners');
+
         $fields->addFieldsToTab('Root.Main', [
             TextField::create('Title', 'Titel'),
-            UploadField::create('Image', 'Bild'),
+            $uploadField,
             TextField::create('ImageSeoTitle', 'Alt Text / SEO-Titel'),
         ]);
 

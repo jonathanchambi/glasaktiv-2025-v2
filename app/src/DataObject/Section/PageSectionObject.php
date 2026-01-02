@@ -4,6 +4,7 @@ namespace App\DataObject\Section;
 
 use App\DataObject\GalleryObject;
 use App\HomePage;
+use App\PageSectionPage;
 use App\Util\DataObjectUtilHelper;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CompositeField;
@@ -15,15 +16,15 @@ use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 
-class PageSection extends DataObject
+class PageSectionObject extends DataObject
 {
-    private static $table_name = 'PageSection';
+    private static $table_name = 'PageSectionObject';
 
     private static $default_sort = 'Sort ASC';
 
     private static $db = [
         'SectionTitle'   => 'Varchar(255)',
-        'SectionType'    => 'Enum(array("ContentBlockObject","FeatureItem", "PageBlock", "GalleryObject"))',
+        'SectionType'    => 'Enum(array("ContentBlockObject","FeatureItemObject", "PageBlockObject", "GalleryObject"))',
         'ContentFullWidth'      => 'Boolean',
         'GreyBackground' => 'Boolean',
         'NoMarginTop' => 'Boolean',
@@ -34,20 +35,21 @@ class PageSection extends DataObject
     ];
 
     private static $has_one = [
-        'HomePage' => HomePage::class
+        'HomePage' => HomePage::class,
+        'PageSectionPage' => PageSectionPage::class,
     ];
 
     private static $has_many = [
         'ContentBlockObjects' => ContentBlockObject::class,
-        'FeatureItems'  => FeatureItem::class,
-        'PageBlocks'  => PageBlock::class,
+        'FeatureItemObjects'  => FeatureItemObject::class,
+        'PageBlockObjects'  => PageBlockObject::class,
         'GalleryObjects'  => GalleryObject::class,
     ];
 
     private static $owns = [
-        'FeatureItems',
+        'FeatureItemObjects',
         'ContentBlockObjects',
-        'PageBlocks',
+        'PageBlockObjects',
         'GalleryObjects'
     ];
 
@@ -68,13 +70,14 @@ class PageSection extends DataObject
 
 
         $fields->removeByName([
-            'FeatureItems',
+            'FeatureItemObjects',
             'ContentBlockObjects',
-            'PageBlocks',
+            'PageBlockObjects',
             'ImageObjects',
             'GalleryObjects',
             'Sort',
             'HomePageID',
+            'PageSectionPageID',
 
             'ContentFullWidth',
             'GreyBackground',
@@ -93,8 +96,8 @@ class PageSection extends DataObject
             TextField::create('SectionTitle', 'Titel'),
             DropdownField::create('SectionType', 'Abschnittstyp', [
                 'ContentBlockObject' => 'Textblock',
-                'FeatureItem'  => 'Icons',
-                'PageBlock'    => 'Seiten',
+                'FeatureItemObject'  => 'Icons',
+                'PageBlockObject'    => 'Seiten',
                 'GalleryObject' => 'Galerie'
             ])->setEmptyString('Bitte wählen...'),
             CompositeField::create(
@@ -130,28 +133,28 @@ class PageSection extends DataObject
                 ));
             }
 
-            if ($this->SectionType == 'FeatureItem') {
+            if ($this->SectionType == 'FeatureItemObject') {
                 $configFeaturesFeature = GridFieldConfig_RecordEditor::create();
                 $configFeaturesFeature->addComponent(new GridFieldOrderableRows('Sort'));
                 DataObjectUtilHelper::changeBackReturnToGridField($configFeaturesFeature);
                 $this->changeButton($configFeaturesFeature, "Neuer Icon hinzufügen");
-                $listFeature = $this->ID ? $this->FeatureItems() : FeatureItem::get()->filter('ID', 0);
+                $listFeature = $this->ID ? $this->FeatureItemObjects() : FeatureItemObject::get()->filter('ID', 0);
                 $fields->addFieldToTab('Root.Feature', GridField::create(
-                    'FeatureItems',
+                    'FeatureItemObjects',
                     'Icons' . $this->SectionType,
                     $listFeature,
                     $configFeaturesFeature
                 ));
             }
 
-            if ($this->SectionType == 'PageBlock') {
+            if ($this->SectionType == 'PageBlockObject') {
                 $configPagesBlock = GridFieldConfig_RecordEditor::create();
                 $configPagesBlock->addComponent(new GridFieldOrderableRows('Sort'));
                 DataObjectUtilHelper::changeBackReturnToGridField($configPagesBlock);
                 $this->changeButton($configPagesBlock, "Seite hinzufügen");
-                $listPagesBlocks = $this->ID ? $this->PageBlocks() : PageBlock::get()->filter('ID', 0);
+                $listPagesBlocks = $this->ID ? $this->PageBlockObjects() : PageBlockObject::get()->filter('ID', 0);
                 $fields->addFieldToTab('Root.Pages', GridField::create(
-                    'PageBlocks',
+                    'PageBlockObjects',
                     'Seiten',
                     $listPagesBlocks,
                     $configPagesBlock
@@ -179,8 +182,8 @@ class PageSection extends DataObject
     {
         $labels = [
             'ContentBlockObject'  => 'Textblocks',
-            'FeatureItem'   => 'Icons',
-            'PageBlock'     => 'Seiten',
+            'FeatureItemObject'   => 'Icons',
+            'PageBlockObject'     => 'Seiten',
             'GalleryObject' => 'Galerie',
         ];
 

@@ -19,7 +19,7 @@ class ContentBlockObject extends DataObject
     ];
 
     private static $has_one = [
-        'PageSection' => PageSection::class,
+        'PageSectionObject' => PageSectionObject::class,
     ];
 
     private static $summary_fields = [
@@ -31,7 +31,7 @@ class ContentBlockObject extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Sort', 'PageSectionID', 'Image', 'ImageSeoTitle']);
+        $fields->removeByName(['Sort', 'PageSectionObjectID', 'Image', 'ImageSeoTitle']);
 
         $fields->replaceField(
             'Title',

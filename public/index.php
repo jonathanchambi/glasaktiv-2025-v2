@@ -1,5 +1,6 @@
 <?php
-
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 use SilverStripe\Control\HTTPApplication;
 use SilverStripe\Control\HTTPRequestBuilder;
 use SilverStripe\Core\CoreKernel;
@@ -17,7 +18,6 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
 
 // Build request and detect flush
 $request = HTTPRequestBuilder::createFromEnvironment();
-
 // Default application
 $kernel = new CoreKernel(BASE_PATH);
 $app = new HTTPApplication($kernel);

@@ -2,11 +2,15 @@
 
 namespace App;
 
-use App\DataObject\Section\PageSection;
+use App\DataObject\Section\PageSectionObject;
 use App\Util\DataObjectUtilHelper;
+use SilverStripe\AssetAdmin\Forms\UploadField;
+use SilverStripe\Assets\Image;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
+use SilverStripe\Forms\TextareaField;
+use SilverStripe\Forms\TextField;
 use Symbiote\GridFieldExtensions\GridFieldOrderableRows;
 
 class HomePage extends \Page
@@ -16,17 +20,22 @@ class HomePage extends \Page
     private static string $base_class_description = 'Startseite';
 
     private static array $db = [
+        'TitleMeineGlasdusche' => 'Varchar(255)',
+        'ImageSeoTitleMeineGlasdusche' => 'Varchar(255)',
+        'LinkMeineGlasdusche' => 'Varchar(255)',
+        'ContentMeineGlasdusche' => 'Text',
     ];
 
     private static array $has_one = [
-
+        'ImageMeineGlasdusche' => Image::class,
     ];
 
     private static array $owns = [
+        'ImageMeineGlasdusche'
     ];
 
     private static $has_many = [
-        'PageSections' => PageSection::class,
+        'PageSectionObjects' => PageSectionObject::class,
     ];
 
     /*
@@ -56,19 +65,27 @@ class HomePage extends \Page
         $fields = parent::getCMSFields();
 
         $fields->removeByName([
-            'PageSections'   // falls noch vorhanden
+            'PageSectionObjects'   // falls noch vorhanden
+        ]);
+
+        $imageMeineGlasdusche = UploadField::create('ImageMeineGlasdusche', 'Bild');
+
+        $fields->addFieldsToTab('Root.Meine Glasdusche', [
+            TextField::create('TitleMeineGlasdusche', 'Titel'),
+            TextField::create('LinkMeineGlasdusche', 'Link'),
+            TextareaField::create('ContentMeineGlasdusche', 'Content')->setRows(15),
+            $imageMeineGlasdusche,
+            TextField::create('ImageSeoTitleMeineGlasdusche', 'Alt Text / SEO-Titel'),
         ]);
 
         $config = GridFieldConfig_RecordEditor::create();
         $config->addComponent(new GridFieldOrderableRows('Sort'));
-
         DataObjectUtilHelper::changeBackReturnToGridField($config);
         DataObjectUtilHelper::changeButton($config, 'Neuer Seitenabschnitt hinzufügen');
-
         $fields->addFieldToTab('Root.Sections', GridField::create(
-            'PageSections',
+            'PageSectionObjects',
             'Seitenabschnitte',
-            $this->PageSections(),
+            $this->PageSectionObjects(),
             $config
         ));
 

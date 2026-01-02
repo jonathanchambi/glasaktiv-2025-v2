@@ -39,7 +39,6 @@ namespace {
             //SEO
             'MetaTitle' => 'Varchar(255)',
             'MetaDescription' => 'Varchar(320)',
-            'MetaKeywords' => 'Varchar(512)',
             'MetaRobots' => 'Varchar(32)',
             'CanonicalURL' => 'Varchar(255)',
 
@@ -117,6 +116,7 @@ namespace {
                 'lists',
                 'code'
             ]);
+
             //$config->setButtonsForLine(1, ['formatselect', 'bold', 'italic', 'underline', 'ssmedia', 'sslink', 'link']);
             //$config->setButtonsForLine(2, ['bullist','numlist','blockquote','undo','redo']);
 
@@ -164,33 +164,30 @@ namespace {
             $uploadField = UploadField::create('OpenGraphImage', 'OpenGraph Bild');
             $uploadField->setFolderName('Uploads/Banners');
             $uploadField->getValidator()->setAllowedExtensions(['jpg', 'jpeg', 'png', 'gif']);
-            $uploadField->setAllowedMaxFileNumber(2 * 1024 * 1024);
+            //$uploadField->setAllowedMaxFileNumber(2 * 1024 * 1024);
 
             // Tab SEO
             $fields->findOrMakeTab('Root.SEO');
             $fields->addFieldsToTab('Root.SEO', [
                 TextField::create('MetaTitle', 'Meta Title'),
                 TextareaField::create('MetaDescription', 'Meta Description'),
-                TextField::create('MetaKeywords', 'Meta Keywords'),
-
                 DropdownField::create('MetaRobots', 'Meta Robots', [
                     'index, follow' => 'Indexieren & Links folgen',
                     'noindex, follow' => 'Nicht indexieren, Links folgen',
                     'index, nofollow' => 'Indexieren, aber Links nicht folgen',
                     'noindex, nofollow' => 'Nicht indexieren & Links nicht folgen',
                 ])->setEmptyString('Standard (index, follow)'),
-
                 TextField::create('CanonicalURL', 'Canonical URL'),
+                TextField::create('SchemaTyp', 'Schema Typ'),
 
+                /*
                 TextField::create('OpenGraphTitle', 'OpenGraph Titel'),
                 TextareaField::create('OpenGraphDescription', 'OpenGraph Beschreibung'),
-
                 $uploadField,
-
                 DropdownField::create('TwitterCardType', 'Twitter Card Typ', [
                     'summary' => 'Summary',
                     'summary_large_image' => 'Summary mit großem Bild'
-                ])->setEmptyString('summary_large_image (Standard)')
+                ])->setEmptyString('summary_large_image (Standard)')*/
             ]);
 
             $fields->findOrMakeTab('Root.Navigation');

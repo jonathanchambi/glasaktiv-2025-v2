@@ -6,9 +6,9 @@ use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\ORM\DataObject;
 
-class PageBlock extends DataObject
+class PageBlockObject extends DataObject
 {
-    private static string $table_name = 'PageBlock';
+    private static string $table_name = 'PageBlockObject';
 
     private static $default_sort = 'Sort ASC';
 
@@ -18,7 +18,7 @@ class PageBlock extends DataObject
 
     private static $has_one = [
         'Page' => SiteTree::class,
-        'PageSection' => PageSection::class,
+        'PageSectionObject' => PageSectionObject::class,
     ];
 
     private static array $summary_fields = [
@@ -30,7 +30,7 @@ class PageBlock extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Sort', 'PageSectionID']);
+        $fields->removeByName(['Sort', 'PageSectionObjectID']);
 
         $fields->addFieldsToTab('Root.Main', [
             DropdownField::create(

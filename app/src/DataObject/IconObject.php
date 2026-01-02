@@ -10,9 +10,9 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\SiteConfig\SiteConfig;
 
-class ImageObject extends DataObject
+class IconObject extends DataObject
 {
-    private static string $table_name = 'ImageObject';
+    private static string $table_name = 'Icon';
 
     private static $default_sort = 'Sort ASC';
 
@@ -46,11 +46,14 @@ class ImageObject extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Sort', 'PageID', 'PageSectionID']);
+        $fields->removeByName(['Sort', 'PageID', 'PageSectionObjectID', 'SiteConfigID']);
+
+        $uploadField = UploadField::create('Image', 'Bild');
+        $uploadField->setFolderName('Uploads/Icon');
 
         $fields->removeByName('Sort');
         $fields->addFieldToTab('Root.Main', TextField::create('Title', 'Alt Text / SEO-Titel'));
-        $fields->addFieldToTab('Root.Main', UploadField::create('Image', 'Bild'));
+        $fields->addFieldToTab('Root.Main', $uploadField);
 
         /*$fields->addFieldToTab('Root.Main', DropdownField::create(
             'PageID',

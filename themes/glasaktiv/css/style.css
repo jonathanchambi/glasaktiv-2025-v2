@@ -362,7 +362,7 @@ header #title {
 /**** Content ****/
 .container {
     margin: 0 auto;
-    max-width: 900px;
+    max-width: 970px;
 }
 .container.content-full-width {
     max-width: unset;
@@ -465,7 +465,7 @@ header #title {
 .slick-dots button:after {
     display: block;
     content: "\f111";
-    font-family: "FontAwesome";
+    font-family: "Font Awesome 7 Free";
     font-style: normal;
     font-weight: 300;
     font-size: 10px;
@@ -668,7 +668,7 @@ footer li.current a{
 
 @media (min-width: 550px) {
     /**** ROW ****/
-    .col-3, .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 6; }
+    .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9 { grid-column: span 6; }
     .col-dynamic-responsive.col-3, .col-dynamic-responsive.col-4 { grid-column: span 12; }
 
 
@@ -854,6 +854,7 @@ footer li.current a{
     .col-5  { grid-column: span 5; }
     .col-7  { grid-column: span 7; }
     .col-8  { grid-column: span 8; }
+    .col-9  { grid-column: span 9; }
     .col-12 { grid-column: span 12; }
 
     .col-dynamic-responsive.col-3 { grid-column: span 3; }

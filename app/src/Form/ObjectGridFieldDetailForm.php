@@ -4,9 +4,9 @@ namespace App\Form;
 
 use App\DataObject\GalleryObject;
 use App\DataObject\Section\ContentBlockObject;
-use App\DataObject\Section\FeatureItem;
-use App\DataObject\Section\PageBlock;
-use App\DataObject\Section\PageSection;
+use App\DataObject\Section\FeatureItemObject;
+use App\DataObject\Section\PageBlockObject;
+use App\DataObject\Section\PageSectionObject;
 use SilverStripe\Forms\GridField\GridFieldDetailForm_ItemRequest;
 
 class ObjectGridFieldDetailForm extends GridFieldDetailForm_ItemRequest
@@ -22,10 +22,10 @@ class ObjectGridFieldDetailForm extends GridFieldDetailForm_ItemRequest
 
         $hashMap = [
             GalleryObject::class => '/#Root_Gallery',
-            PageSection::class => '/#Root_Sections',
+            PageSectionObject::class => '/#Root_Sections',
             FeatureItem::class => '/#Root_Feature',
             ContentBlockObject::class => '/#Root_Content',
-            PageBlock::class => '/#Root_Pages',
+            PageBlockObject::class => '/#Root_Pages',
         ];
 
         $hash = '';
