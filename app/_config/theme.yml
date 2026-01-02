@@ -1,0 +1,13 @@
+---
+Name: mytheme
+---
+SilverStripe\View\SSViewer:
+  themes:
+    - '$public'
+    - 'glasaktiv'
+    - '$default'
+#  themes:
+#    - '$public'
+#    - 'startup-theme'
+#    - '$default'
+

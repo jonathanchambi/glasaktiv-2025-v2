@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: glaskativ_silverstripe_app2
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "3000:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: glaskativ_silverstripe_db_v2
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: glasaktiv_v2
+      MYSQL_USER: glasaktivuser
+      MYSQL_PASSWORD: 123
+    ports:
+      - "3308:3306"
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --skip-ssl
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:

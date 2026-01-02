@@ -1,0 +1,8 @@
+#SilverStripe\Core\Manifest\ModuleResourceLoader:
+-resource_base: 'custom'
+
+App\Tasks\AdminUserTask:
+  is_enabled: true
+
+App\Tasks\MakeAdminTask:
+  is_enabled: true

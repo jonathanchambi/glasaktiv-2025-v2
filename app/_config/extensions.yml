@@ -1,0 +1,4 @@
+Silverstripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Extension\CustomSiteConfig
+    - App\Extension\OwnershipPermissionsExtension

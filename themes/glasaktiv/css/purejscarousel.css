@@ -1,0 +1,81 @@
+.carousel {
+    position: relative;
+    max-width: 1000px;
+    margin: 40px auto;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* ===== 4 Bilder nebeneinander ===== */
+.slide {
+    min-width: 25%;
+    height: 220px;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== Buttons ===== */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 22px;
+    z-index: 10;
+}
+
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+/* ===== Dots ===== */
+.carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.carousel-dots button {
+    width: 12px;
+    height: 12px;
+    margin: 0 4px;
+    border-radius: 50%;
+    border: none;
+    background: #bbb;
+    cursor: pointer;
+}
+
+.carousel-dots button.active {
+    background: #000;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .slide {
+        min-width: 50%; /* 2 Bilder */
+    }
+}
+
+@media (max-width: 576px) {
+    .slide {
+        min-width: 100%; /* 1 Bild */
+    }
+}

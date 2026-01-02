@@ -1,0 +1,54 @@
+<header class="image-wrapper margin-bottom">
+    <div id="responsive-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <a id="logo" class="display-block" href="$baseURL">
+        <img src="$SiteConfig.LogoImage.Link" alt="$SiteConfig.LogoImageSeoTitle">
+    </a>
+    <div id="nav-header-container">
+        <% if $NavigationHeaderLeft.Exists %>
+            <nav id="nav-left">
+                <ul>
+                    <% loop $NavigationHeaderLeft %>
+                        <li class="$LinkingMode">
+                            <a href="$Link" title="$Title"><span>$MenuTitle</span></a>
+                        </li>
+                    <% end_loop %>
+                </ul>
+            </nav>
+        <% end_if %>
+        <div id="logo-blocker"></div>
+        <% if $NavigationHeaderRight.Exists %>
+            <nav id="nav-right">
+                <ul>
+                    <% loop $NavigationHeaderRight %>
+                        <li class="$LinkingMode">
+                            <a href="$Link" title="$Title"><span>$MenuTitle</span></a>
+                        </li>
+                    <% end_loop %>
+                </ul>
+            </nav>
+        <% end_if %>
+    </div>
+    <% if $className == "App\HomePage" %>
+        <picture>
+            <source media="(min-width: 950px)" srcset="$getHeaderImageOrFallback.Image.FocusFill(1440,600).Link">
+            <source media="(min-width: 550px)" srcset="$getHeaderImageOrFallback.Image.FocusFill(950,600).Link">
+            <img src="$getHeaderImageOrFallback.Image.FocusFill(750,600).Link" <% if $getHeaderImageOrFallback.ImageSeoTitle %>alt="$getHeaderImageOrFallback.ImageSeoTitle"<% end_if %>>
+        </picture>
+    <% else  %>
+        <picture>
+            <source media="(min-width: 950px)" srcset="$getHeaderImageOrFallback.Image.FocusFill(1440,300).Link">
+            <source media="(min-width: 550px)" srcset="$getHeaderImageOrFallback.Image.FocusFill(950,300).Link">
+            <img src="$getHeaderImageOrFallback.Image.FocusFill(750,300).Link" <% if $getHeaderImageOrFallback.ImageSeoTitle %>alt="$getHeaderImageOrFallback.ImageSeoTitle"<% end_if %>>
+        </picture>
+    <% end_if %>
+    <div class="preview-image-content">
+        <div id="title">
+            <h1>$title</h1>
+        </div>
+    </div>
+</header>
