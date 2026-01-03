@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3ae002847c2d5fcb09045b999dad37b9",
+    "content-hash": "4b5414489713cb519365a1d8f996dd49",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -992,6 +992,57 @@
                 }
             ],
             "time": "2025-08-23T21:21:41+00:00"
+        },
+        {
+            "name": "innoweb/silverstripe-sitemap",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/xini/silverstripe-sitemap.git",
+                "reference": "ce326904183d925f0acf6a802917640c7c6249ad"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/xini/silverstripe-sitemap/zipball/ce326904183d925f0acf6a802917640c7c6249ad",
+                "reference": "ce326904183d925f0acf6a802917640c7c6249ad",
+                "shasum": ""
+            },
+            "require": {
+                "silverstripe/cms": "^6"
+            },
+            "default-branch": true,
+            "type": "silverstripe-vendormodule",
+            "extra": {
+                "expose": [
+                    "client"
+                ]
+            },
+            "autoload": {
+                "psr-4": {
+                    "Innoweb\\Sitemap\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Florian Thoma",
+                    "homepage": "http://www.innoweb.com.au"
+                }
+            ],
+            "description": "Adds a page type that automatically builds a sitemap from the view tree. Works with Multisites module.",
+            "keywords": [
+                "Sitemap",
+                "multisites",
+                "silverstripe"
+            ],
+            "support": {
+                "issues": "https://github.com/xini/silverstripe-sitemap/issues",
+                "source": "https://github.com/xini/silverstripe-sitemap/tree/4.1.0"
+            },
+            "time": "2025-10-23T22:36:30+00:00"
         },
         {
             "name": "intervention/gif",
@@ -8014,6 +8065,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
+        "innoweb/silverstripe-sitemap": 20,
         "jonom/focuspoint": 20,
         "silverstripe/login-forms": 0,
         "silverstripe/recipe-cms": 0,

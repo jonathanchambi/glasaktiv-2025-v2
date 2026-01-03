@@ -13,7 +13,8 @@
         "silverstripe/htmleditor-tinymce": "^1.0",
         "restruct/silverstripe-svg-images": "^2.0",
         "symbiote/silverstripe-gridfieldextensions": "^5.1",
-        "jonom/focuspoint": "dev-master"
+        "jonom/focuspoint": "dev-master",
+        "innoweb/silverstripe-sitemap": "dev-master"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.3"
@@ -36,8 +37,7 @@
         "expose": [
             "themes/glasaktiv/css",
             "themes/glasaktiv/js",
-            "themes/glasaktiv/fonts",
-            "themes/glasaktiv/webfonts"
+            "themes/glasaktiv/fonts"
         ]
     },
     "config": {

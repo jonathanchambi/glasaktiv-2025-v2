@@ -1,0 +1,6 @@
+Name: sitemap-route
+After: '#coreroutes'
+---
+SilverStripe\Control\Director:
+  rules:
+    'sitemap.xml': 'sitemap'
