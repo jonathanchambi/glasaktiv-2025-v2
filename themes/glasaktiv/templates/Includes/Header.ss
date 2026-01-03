@@ -59,10 +59,18 @@
     <div class="preview-image-content">
         <div id="title">
             <h1>$title</h1>
-
-            <% if $Parent %>
-                <a href="$Parent.Link">$Parent.Title</a> <i class="fa-solid fa-angles-right"></i>
-                <span class="breadcrumb-current">$Title</span>
+            <% if $className == "App\HomePage" %>
+                <% if $HeaderContactEmail %>
+                    <a class="button" href="mailto:$HeaderContactEmail"><i class="fa-regular fa-envelope"></i>&nbsp;Schreiben Sie Uns</a>
+                <% end_if %>
+            <% else %>
+                <span class="header-breadcrumb">
+                    <a href="$baseURL">Home</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
+                    <% if $Parent %>
+                        &nbsp;<a href="$Parent.Link">$Parent.Title</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
+                    <% end_if %>
+                    <span>$Title</span>
+                </span>
             <% end_if %>
         </div>
     </div>

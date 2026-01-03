@@ -24,6 +24,7 @@ class HomePage extends \Page
         'ImageSeoTitleMeineGlasdusche' => 'Varchar(255)',
         'LinkMeineGlasdusche' => 'Varchar(255)',
         'ContentMeineGlasdusche' => 'Text',
+        'HeaderContactEmail' => 'Varchar(255)',
     ];
 
     private static array $has_one = [
@@ -69,6 +70,10 @@ class HomePage extends \Page
         ]);
 
         $imageMeineGlasdusche = UploadField::create('ImageMeineGlasdusche', 'Bild');
+
+        $fields->addFieldsToTab('Root.Header', [
+            TextField::create('HeaderContactEmail', 'Kontakt Email'),
+        ]);
 
         $fields->addFieldsToTab('Root.Meine Glasdusche', [
             TextField::create('TitleMeineGlasdusche', 'Titel'),

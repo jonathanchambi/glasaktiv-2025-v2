@@ -65,8 +65,13 @@ h1, h2, .h1, .h2 {
     font-size: 25px;
 }
 
-h1 + a + i {
+.header-breadcrumb i {
     font-size: 0.8em;
+    color: #31B5DF !important;
+}
+.header-breadcrumb a:hover {
+    color: #31B5DF !important;
+    text-decoration: unset;
 }
 
 h3, .h3 {
@@ -121,8 +126,7 @@ ul li:after{
     grid-column: span 12;
     padding: 0 10px;
 }
-
-.margin-bottom{
+.margin-bottom {
     margin-bottom: 20px;
 }
 .margin-bottom-small {
@@ -131,7 +135,7 @@ ul li:after{
 button, a.button, input.action{
     display: inline-block;
     text-decoration: unset;
-    padding: 10px 25px;
+    padding: 10px 15px;
     border: 1px solid #31B5DF;
     background-color: #fff;
     border-radius: 5px;
@@ -258,6 +262,17 @@ header {
     height: 300px;
     overflow: hidden;
 }
+
+header a.button {
+    position: relative;
+    top: 50px;
+    background-color: rgba(49,181,223, 0.7);
+}
+header a.button:hover {
+    border-color: transparent;
+    background-color: rgba(49,181,223, 0.8);
+}
+
 #HomePage header {
     height: 600px;
 }
@@ -266,10 +281,17 @@ header #title {
     position: absolute;
     top: 50%;
     left: 50%;
+    width: 100%;
     transform: translate(-50%, -50%);
     color: white;
     text-align: center;
     text-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+header #title h1 {
+    width: 100%;
+    position: relative;
+    left: 50%;
+    transform: translate(-50%, 0);
 }
 
 #logo {
@@ -569,12 +591,6 @@ input.action {
     width: auto;
 }
 
-
-
-
-
-
-
 .field {
     position: relative;
 }
@@ -717,6 +733,10 @@ footer li.current a{
         top: 20px;
     }
 
+    header #title h1 {
+        width: 50%;
+    }
+
     /*OffCanvas Layout
 	--------------------------------------------------------*/
     #responsive-menu{display: none;}
@@ -743,38 +763,23 @@ footer li.current a{
         padding-top: 26px;
         padding-right: 13px;
     }
-
-    /*
-    #nav-header-holder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        position: relative;
-    }*/
-
     #nav-header-container nav {z-index: 2;position: relative}
     #nav-left {
         display: flex;
         flex: 1;
         justify-content: flex-start;
     }
-
     #nav-right {
         display: flex;
         flex: 1;
         justify-content: flex-end;
     }
-
-
     #nav-header-container ul {
         display: flex;
         align-items: center;
         height: 100%;
         flex-wrap: wrap;
     }
-
     #nav-header-container ul a {
         white-space: nowrap;
     }
@@ -785,64 +790,6 @@ footer li.current a{
     #nav-header-container nav:last-child li:last-child a {
         padding-bottom: 15px;
     }
-
-
-    /* Nav-Listen */
-
-
-
-    /*
-    #nav-header-container ul {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding: 0 20px;
-    }
-
-    #nav-header-container ul a {
-        white-space: nowrap;
-    }*/
-
-
-    /*
-    #nav-header-container {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        top: 0;
-        height: 100%;
-        background-color: unset;
-    }
-    #nav-left {
-        position: absolute;
-        position: relative;
-        left: 0;
-        top: 20px;
-        z-index: 2;
-        width: calc(50% - 100px);
-        padding-left: 45px;
-    }
-    #nav-right {
-        position: absolute;
-        right: 0;
-        top: 20px;
-        z-index: 2;
-        width: calc(50% - 100px);
-        padding-right: 45px;
-    }
-    #nav-header-container ul {
-        display: flex;
-    }
-    #nav-right ul {
-        justify-content: flex-end;
-    }
-
-    nav:first-child li:first-child a {
-        padding-top: 15px;
-    }
-    nav:last-child li:last-child a {
-        padding-bottom: 15px;
-    }*/
 }
 
 .glasaktiv-scroll {
