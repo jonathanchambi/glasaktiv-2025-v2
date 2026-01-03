@@ -15,6 +15,16 @@
                     <% loop $NavigationHeaderLeft %>
                         <li class="$LinkingMode">
                             <a href="$Link" title="$Title"><span>$MenuTitle</span></a>
+                            <!--
+                            <% if $Children %>
+                                <ul class="sub-navigation">
+                                    <% loop $Children %>
+                                        <li class="$LinkingMode">
+                                            <a href="$Link" title="$Title"><span>$MenuTitle</span></a>
+                                        </li>
+                                    <% end_loop %>
+                                </ul>
+                            <% end_if %>-->
                         </li>
                     <% end_loop %>
                 </ul>

@@ -72,7 +72,11 @@ namespace {
             $fields->removeByName([
                 'NavigationHeaderLeft',
                 'NavigationHeaderRight',
-                'NavigationFooter'
+                'NavigationFooter',
+                'OpenGraphTitle',
+                'OpenGraphDescription',
+                'TwitterCardType',
+                'OpenGraphImage'
             ]);
 
             /*
