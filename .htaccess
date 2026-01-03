@@ -12,28 +12,11 @@
   RewriteRule ^(.*)$ public/index.php [L,QSA]
 </IfModule>
 
+# ===============================
+# Font Awesome / Webfonts Fix
+# ===============================
 
-
-<IfModule mod_mime.c>
-    AddType font/woff2 .woff2
-    AddType font/woff .woff
-    AddType font/ttf .ttf
-    AddType font/eot .eot
-    AddType font/svg .svg
-</IfModule>
-
-# -----------------------------
-# Fonts CORS für Firefox/Safari
-# -----------------------------
-<IfModule mod_headers.c>
-    <FilesMatch "\.(eot|otf|ttf|woff|woff2|svg)$">
-        Header set Access-Control-Allow-Origin "*"
-    </FilesMatch>
-</IfModule>
-
-# -----------------------------
-# Optional: Schutz vor MIME sniffing
-# -----------------------------
-<IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-</IfModule>
+<FilesMatch "\.(woff|woff2)$">
+    SetEnv no-gzip 1
+    SetEnv no-brotli 1
+</FilesMatch>

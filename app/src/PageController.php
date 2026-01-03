@@ -40,9 +40,14 @@ namespace {
         protected function init()
         {
             parent::init();
+
+            Requirements::css(
+                'mycustomresourcesdir/themes/glasaktiv/css/fontawesome/css/all.min.css',
+               'all'
+            );
+
             $cssFiles = [
                 'mycustomresourcesdir/themes/glasaktiv/css/normalize.css',
-                'mycustomresourcesdir/themes/glasaktiv/css/fontawesome/css/all.min.css',
                 'mycustomresourcesdir/themes/glasaktiv/css/photoswipe.css',
                 'mycustomresourcesdir/themes/glasaktiv/css/photoswipe-dynamic-caption-plugin.css',
                 'mycustomresourcesdir/themes/glasaktiv/css/slick.css',
