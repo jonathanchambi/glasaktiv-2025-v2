@@ -113,17 +113,19 @@
             <% end_if %>
             <% if $ShowSlider %>
                 <% if $SiteConfig.Partners %>
-                    <div class="container margin-bottom">
-                        <div class="row">
-                            <div class="col-12 no-padding">
-                                <div class="carousel" id="parents">
-                                    <% loop $SiteConfig.Partners %>
-                                        <div class="slider">
-                                            <div class="image-container">
-                                                <img src="$Image.ScaleWidth(125).Link" alt="$ImageSeoTitle" />
+                    <div class=" margin-bottom">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12 no-padding">
+                                    <div class="carousel" id="parents">
+                                        <% loop $SiteConfig.Partners %>
+                                            <div class="slider">
+                                                <div class="image-container">
+                                                    <img src="$Image.ScaleWidth(125).Link" alt="$ImageSeoTitle" />
+                                                </div>
                                             </div>
-                                        </div>
-                                    <% end_loop %>
+                                        <% end_loop %>
+                                    </div>
                                 </div>
                             </div>
                         </div>
