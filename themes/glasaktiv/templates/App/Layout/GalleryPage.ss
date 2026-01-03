@@ -8,7 +8,7 @@
                     data-pswp-width="$Item.Image.ScaleWidth(1240).Width"
                     data-pswp-height="$Item.Image.ScaleWidth(1240).Height"
                 >
-                    <div class="preview-image-content">
+                    <div class="preview-image-content break-words">
                         <% if $Item.Title %>
                             <h2>$Item.Title</h2>
                         <% end_if %>
@@ -16,7 +16,7 @@
                             <p>$Item.Content</p>
                         <% end_if %>
                     </div>
-                    <div class="pswp-caption-content">
+                    <div class="pswp-caption-content break-words">
                         <% if $Item.Title %>
                             <strong>$Item.Title</strong>
                         <% end_if %>

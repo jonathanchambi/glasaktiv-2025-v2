@@ -6,7 +6,7 @@
         <div class="container welcome-wrapper">
             <div class="margin-bottom">
                 <div class="row">
-                    <div class="col-12 text-align-center">
+                    <div class="col-12 text-align-center break-words">
                         <h2 class="welcome-title">$TitleMeineGlasdusche</h2>
                     </div>
                 </div>
@@ -22,7 +22,7 @@
                         </div>
                     <% end_if %>
                     <% if $ContentMeineGlasdusche %>
-                        <div class="col-8">
+                        <div class="col-8 break-words">
                             <p>$ContentMeineGlasdusche</p>
                             <a href="$LinkMeineGlasdusche" target="_blank" class="button">Weiterlesen</a>
                         </div>

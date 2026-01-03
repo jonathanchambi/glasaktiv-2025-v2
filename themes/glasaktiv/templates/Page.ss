@@ -65,7 +65,7 @@
                 <% if $SubTitle || $Content %>
                     <div class="container welcome-wrapper">
                         <div class="row margin-bottom">
-                            <div class="col-12 text-align-center">
+                            <div class="col-12 text-align-center break-words">
                                 <% if $SubTitle %>
                                     <h2 class="welcome-title">$SubTitle</h2>
                                 <% end_if %>
@@ -84,7 +84,7 @@
                     <div class="col-12">
                         <div id="cta" class="container">
                             <div class="row">
-                                <div class="col-6">
+                                <div class="col-6 break-words">
                                     <p class="cta-title">$SiteConfig.CtaWelcomeText</p>
                                 </div>
                                 <div class="col-6">
@@ -141,11 +141,11 @@
                     $(document).ready(function(){
                         $('#parents').slick({
                             dots: true,
-                            infinite: false,
-                            speed: 300,
+                            autoplay: true,
+                            autoplaySpeed: 2000,
                             arrows: false,
                             slidesToShow: 4,
-                            lazyLoad: 'ondemand',
+                            slidesToScroll: 1,
                             responsive: [
                                 {
                                     breakpoint: 1024,

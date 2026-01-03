@@ -59,6 +59,11 @@
     <div class="preview-image-content">
         <div id="title">
             <h1>$title</h1>
+
+            <% if $Parent %>
+                <a href="$Parent.Link">$Parent.Title</a> <i class="fa-solid fa-angles-right"></i>
+                <span class="breadcrumb-current">$Title</span>
+            <% end_if %>
         </div>
     </div>
 </header>

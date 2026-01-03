@@ -65,12 +65,20 @@ h1, h2, .h1, .h2 {
     font-size: 25px;
 }
 
+h1 + a + i {
+    font-size: 0.8em;
+}
+
 h3, .h3 {
     font-size: 15px;
 }
 
 a {
     text-decoration: unset;
+    color: #0064ad;
+}
+a:hover {
+    text-decoration: underline;
 }
 
 p, span {
@@ -136,6 +144,13 @@ button:hover, a.button:hover, input.action:hover {
     border-color: #fff;
     background-color: #31B5DF;
     color: #fff;
+}
+
+.break-words {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    overflow: hidden;
 }
 
 /**** NAVIGATION ****/
@@ -638,13 +653,6 @@ footer * {
 }
 footer li:after{content: ''; display: none;}
 
-footer  a{
-    text-decoration: none;
-}
-
-footer li a:hover {
-    text-decoration: underline;
-}
 
 footer li.current a{
     text-decoration: underline;

@@ -15,7 +15,7 @@
                         <% loop $Up.getRowsForList($ContentBlockObjects, $IsDynamicRows, $MaxPerRow) %>
                             <div class="row">
                                 <% loop $Row %>
-                                    <div class="$Col<% if $Up.Up.IsDynamicRows && $IsLastGlobal && $IsOddGlobal %> col-dynamic-responsive <% end_if %>">
+                                    <div class="$Col<% if $Up.Up.IsDynamicRows && $IsLastGlobal && $IsOddGlobal %> col-dynamic-responsive <% end_if %> break-words">
                                         <% if $Item.Title %>
                                             <h2>$Item.Title</h2>
                                         <% end_if %>
@@ -30,7 +30,7 @@
                         <div class="row">
                             <% loop $Up.getRowsForList($FeatureItemObjects, $IsDynamicRows, $MaxPerRow) %>
                                 <% loop $Row %>
-                                    <div class="$Col<% if $Up.Up.IsDynamicRows && $IsLastGlobal && $IsOddGlobal %> col-dynamic-responsive <% end_if %> feature-item text-align-center">
+                                    <div class="$Col<% if $Up.Up.IsDynamicRows && $IsLastGlobal && $IsOddGlobal %> col-dynamic-responsive <% end_if %> feature-item text-align-center break-words">
                                         <% if $Item.Icon %>
                                             <p>
                                                 <img src="$Item.Icon.Image.URL" alt="$Item.Icon.Title" class="feature-icon">
@@ -51,7 +51,7 @@
                             <% loop $Up.getRowsForList($PageBlockObjects, $IsDynamicRows, $MaxPerRow) %>
                                 <% loop $Row %>
                                     <a href="$Item.Page.Link" class="$Col<% if $Up.Up.IsDynamicRows && $IsLastGlobal && $IsOddGlobal %> col-dynamic-responsive <% end_if %> preview-image-wrapper image-wrapper image-wrapper-animate display-block">
-                                        <div class="preview-image-content">
+                                        <div class="preview-image-content break-words">
                                             <% if $Item.Page.Title %>
                                                 <h2>$Item.Page.Title</h2>
                                             <% end_if %>
@@ -83,7 +83,7 @@
                                                 data-pswp-width="$Item.Image.ScaleWidth(1240).Width"
                                                 data-pswp-height="$Item.Image.ScaleWidth(1240).Height"
                                             >
-                                                <div class="preview-image-content">
+                                                <div class="preview-image-content break-words">
                                                   <% if $Item.Title %>
                                                         <h2>$Item.Title</h2>
                                                     <% end_if %>
@@ -91,7 +91,7 @@
                                                         <p>$Item.Content</p>
                                                     <% end_if %>
                                                 </div>
-                                                <div class="pswp-caption-content">
+                                                <div class="pswp-caption-content break-words">
                                                     <% if $Item.Title %>
                                                         <strong>$Item.Title</strong>
                                                     <% end_if %>
