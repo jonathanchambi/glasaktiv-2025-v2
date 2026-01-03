@@ -465,7 +465,7 @@ header #title {
 .slick-dots button:after {
     display: block;
     content: "\f111";
-    font-family: "Font Awesome 7 Free";
+    font-family: "FontAwesome";
     font-style: normal;
     font-weight: 300;
     font-size: 10px;
