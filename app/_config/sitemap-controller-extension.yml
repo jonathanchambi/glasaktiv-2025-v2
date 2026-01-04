@@ -1,0 +1,6 @@
+---
+Name: sitemap-controller-extension
+---
+Innoweb\Sitemap\Pages\SitemapPageController:
+  extensions:
+    - App\SitemapPageControllerExtension

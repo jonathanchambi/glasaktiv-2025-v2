@@ -7,6 +7,7 @@ namespace {
     use SilverStripe\Assets\Image;
     use SilverStripe\CMS\Controllers\ContentController;
     use SilverStripe\CMS\Model\SiteTree;
+    use SilverStripe\i18n\i18n;
     use SilverStripe\Model\ArrayData;
     use SilverStripe\Model\List\ArrayList;
     use SilverStripe\Model\List\PaginatedList;
@@ -40,6 +41,24 @@ namespace {
         protected function init()
         {
             parent::init();
+
+            $segments = explode('/', trim($_SERVER['REQUEST_URI'], '/'));
+            $urlLang = $segments[0] ?? null;
+
+            $browserLang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 0, 2);
+
+            $locales = [
+                'de' => 'de_DE',
+                'en' => 'en_US',
+                'fr' => 'fr_FR',
+                'es' => 'es_ES',
+            ];
+
+            $locale = $locales[$urlLang] ?? $locales[$browserLang] ?? 'de_DE';
+
+            i18n::set_locale($locale);
+
+
 
             Requirements::css(
                 'mycustomresourcesdir/themes/glasaktiv/css/fontawesome/css/all.min.css',

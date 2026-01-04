@@ -1,10 +1,10 @@
-# Alle Suchmaschinen
+# All search engines
 User-agent: *
 
-# Bereiche, die nicht gecrawlt werden sollen
+# Areas that should not be crawled
 Disallow: /admin/
 Disallow: /Security/
 Disallow: /dev/
 
-# Sitemap für Suchmaschinen
+# Sitemap for search engines
 Sitemap: https://glasaktiv.de/sitemap.xml

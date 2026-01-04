@@ -2,6 +2,8 @@
   RewriteEngine On
   RewriteBase /
 
+  RewriteRule ^robots\.txt$ robots.txt [L]
+
   # Root auf public/index.php
   RewriteRule ^$ public/index.php [L]
 
