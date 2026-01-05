@@ -285,6 +285,7 @@ namespace {
             if ($searchQuery) {
                 $elements = $elements->filterAny([
                     'Title:PartialMatch'   => $searchQuery,
+                    'PreviewContent:PartialMatch' => $searchQuery,
                     'Content:PartialMatch' => $searchQuery,
                 ]);
             }
