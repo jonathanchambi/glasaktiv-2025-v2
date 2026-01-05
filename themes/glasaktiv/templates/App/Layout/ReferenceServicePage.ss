@@ -73,7 +73,44 @@
         const resultsContainer = document.querySelector("#results");
         const searchForm = document.querySelector("#search-form");
 
+        // --------------------------
+        // Loading Spinner
+        // --------------------------
+        const spinner = document.createElement("div");
+        spinner.id = "loading-spinner";
+        spinner.style.position = "fixed";
+        spinner.style.top = "50%";
+        spinner.style.left = "50%";
+        spinner.style.transform = "translate(-50%, -50%)";
+        spinner.style.border = "6px solid #f3f3f3";
+        spinner.style.borderTop = "6px solid #31B5DF";
+        spinner.style.borderRadius = "50%";
+        spinner.style.width = "70px";
+        spinner.style.height = "70px";
+        spinner.style.animation = "spin 1s linear infinite";
+        spinner.style.zIndex = "9999";
+        spinner.style.display = "none";
+        document.body.appendChild(spinner);
+
+        const style = document.createElement("style");
+        style.innerHTML = `
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }`;
+
+        document.head.appendChild(style);
+
+        function showSpinner() {
+            spinner.style.display = "block";
+        }
+
+        function hideSpinner() {
+            spinner.style.display = "none";
+        }
+
         function fetchResults(url, push = true) {
+            showSpinner();
             fetch(url)
                 .then(res => res.text())
                 .then(html => {
@@ -86,15 +123,18 @@
                         resultsContainer.innerHTML = newResults.innerHTML;
                     }
 
-                    // Suchfeld wieder befüllen
                     document.querySelector("#search-field").value = newSearchValue;
 
-                    // URL in History aktualisieren
                     if (push) {
                         history.pushState({ url: url }, '', url);
                     }
+
+                    hideSpinner();
                 })
-                .catch(err => console.error(err));
+                .catch(err => {
+                    console.error(err);
+                    hideSpinner();
+                });
         }
 
         // Pagination-Links
@@ -105,7 +145,7 @@
             fetchResults(link.href);
         });
 
-        // Suchformular
+        // Searchformular
         searchForm.addEventListener("submit", function(e) {
             e.preventDefault();
             const url = new URL(this.action, window.location.origin);
@@ -117,7 +157,7 @@
         // Browser Back / Forward
         window.addEventListener("popstate", function(e) {
             if (e.state?.url) {
-                fetchResults(e.state.url, false); // push=false → nur laden, nicht neuen State setzen
+                fetchResults(e.state.url, false);
             }
         });
     });

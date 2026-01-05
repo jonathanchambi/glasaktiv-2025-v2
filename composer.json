@@ -37,7 +37,8 @@
         "expose": [
             "themes/glasaktiv/css",
             "themes/glasaktiv/js",
-            "themes/glasaktiv/fonts"
+            "themes/glasaktiv/fonts",
+            "themes/glasaktiv/favicon"
         ]
     },
     "config": {
