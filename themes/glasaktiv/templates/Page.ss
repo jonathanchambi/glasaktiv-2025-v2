@@ -109,7 +109,7 @@
                                     <div class="row">
                                         <div class="col-5">
                                             <p class="text-align-center">
-                                                <img src="$SiteConfig.CtaImage.ScaleWidth(500).Link" alt="$SiteConfig.CtaImageSeoTitle" />
+                                                <img src="$SiteConfig.CtaImage.FocusFill(500,500).Link" alt="$SiteConfig.CtaImageSeoTitle" />
                                             </p>
                                         </div>
                                         <div class="col-7">
