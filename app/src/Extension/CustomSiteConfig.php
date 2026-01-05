@@ -3,6 +3,7 @@
 namespace App\Extension;
 
 use App\DataObject\IconObject;
+use App\DataObject\OpeningObject;
 use App\DataObject\PartnerObject;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
@@ -36,6 +37,7 @@ class CustomSiteConfig extends Extension
     private static $has_many = [
         'Icons' => IconObject::class,
         'Partners' => PartnerObject::class,
+        'Openings' => OpeningObject::class,
     ];
 
     private static array $owns = [
@@ -95,6 +97,19 @@ class CustomSiteConfig extends Extension
             UploadField::create('CtaImage', 'Foto Kontakt Person'),
             TextField::create('CtaImageSeoTitle', 'Foto Kontakt Person - Alt Text / SEO-Titel')
         ]);
+
+        $configOpening = GridFieldConfig_RecordEditor::create();
+        $configOpening->addComponent(new GridFieldOrderableRows('Sort'));
+        $configOpening->removeComponentsByType(GridFieldAddNewButton::class);
+        $addButton = GridFieldAddNewButton::create();
+        $addButton->setButtonName('Öffnungszeit hinzufügen');
+        $configOpening->addComponent($addButton);
+        $fields->addFieldToTab('Root.Öffnungszeiten', GridField::create(
+            'Openings',
+            'Opening',
+            $this->owner->Openings(),
+            $configOpening
+        ));
 
 
         $fields->removeByName(['Image']);

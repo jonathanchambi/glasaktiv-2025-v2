@@ -27,56 +27,18 @@
 
             </div>
             <div class="col-4">
-                <div class="group margin-bottom-small">
-                    <div class="left">
-                        <p class="no-margin">Mo:</p>
-                    </div>
-                    <div class="right">
-                        <p class="no-margin">08:00 - 12:00</p>
-                        <p class="no-margin">13:00 - 17:00</p>
-                    </div>
+                <% loop $SiteConfig.Openings %>
+                    <div class="group margin-bottom-small">
+                        <div class="left">
+                            <p class="no-margin">$Day:</p>
+                        </div>
+                        <div class="right">
+                            <p class="no-margin">
+                                $OpeningInfos
+                            </p>
+                        </div>
                 </div>
-
-                <div class="group margin-bottom-small">
-                    <div class="left">
-                        <p class="no-margin">Di:</p>
-                    </div>
-                    <div class="right">
-                        <p class="no-margin">08:00 - 12:00</p>
-                        <p class="no-margin">13:00 - 17:00</p>
-                    </div>
-                </div>
-
-                <div class="group margin-bottom-small">
-                    <div class="left">
-                        <p>Mi:</p>
-                    </div>
-                    <div class="right">
-                        <p class="no-margin">08:00 - 12:00</p>
-                        <p class="no-margin">13:00 - 17:00</p>
-                    </div>
-                </div>
-
-                <div class="group margin-bottom-small">
-                    <div class="left">
-                        <p class="no-margin">Do:</p>
-                    </div>
-                    <div class="right">
-                        <p class="no-margin">08:00 - 12:00</p>
-                        <p class="no-margin">13:00 - 17:00</p>
-                    </div>
-                </div>
-
-                <div class="group margin-bottom-small">
-                    <div class="left">
-                        <p class="no-margin">Fr:</p>
-                    </div>
-                    <div class="right">
-                        <p class="no-margin">08:00 - 12:00</p>
-                        <p class="no-margin">13:00 - 17:00</p>
-                    </div>
-                </div>
-
+                <% end_loop %>
             </div>
             <div class="col-4">
                 <% if $NavigationFooter.Exists %>
