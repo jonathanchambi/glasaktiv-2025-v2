@@ -58,8 +58,10 @@ namespace {
 
             i18n::set_locale($locale);
 
-
-
+            Requirements::css(
+                'mycustomresourcesdir/themes/glasaktiv/css/fonts.css',
+                'all'
+            );
             Requirements::css(
                 'mycustomresourcesdir/themes/glasaktiv/css/fontawesome/css/all.min.css',
                'all'
