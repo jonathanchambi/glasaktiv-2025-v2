@@ -17,7 +17,7 @@ class ContactPage extends \Page
         'ContactEmail' => 'Varchar(255)',
         'ContactText' => 'Text',
         'GDPRText' => 'Varchar(255)',
-
+        'SuccessMessage' => 'Text',
         'Latitude' => 'Varchar(50)',
         'Longitude' => 'Varchar(50)',
         'MapZoom' => 'Int'
@@ -59,6 +59,10 @@ class ContactPage extends \Page
                 'Datenschutzerklärung Link',
                 SiteTree::get()->map('ID', 'Title')
             )->setEmptyString('-- Bitte auswählen --'),
+            TextareaField::create(
+                'SuccessMessage',
+                'Text für "Nachricht Erfolgreich versende"'
+            )->setRows(8)
         ], 'Content');
 
         $fields->addFieldsToTab('Root.GoogleMaps', [

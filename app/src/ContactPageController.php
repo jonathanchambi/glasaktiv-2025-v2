@@ -67,8 +67,8 @@ class ContactPageController extends \PageController
     public function sendContactForm($data, Form $form, HTTPRequest $request)
     {
         $email = Email::create()
-            ->setTo($this->ContactEmail ?? 'yourmail@example.com')
-            ->setFrom($data['Email'])
+            ->setTo($this->ContactEmail)
+            ->setFrom($this->ContactEmail)
             ->setSubject('New contact form message: ' . $data['Subject'])
             ->setBody(
                 "Salutation: {$data['Salutation']}\n" .
@@ -81,7 +81,9 @@ class ContactPageController extends \PageController
             );
         $email->send();
 
-        $form->sessionMessage('Thank you, your message has been sent.', 'good');
+        $SuccessMessage = $this->SuccessMessage ? $this->SuccessMessage : 'Thank you, your message has been sent.';
+
+        $form->sessionMessage($SuccessMessage, 'good');
 
         return $this->redirectBack();
     }
