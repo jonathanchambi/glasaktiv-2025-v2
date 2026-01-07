@@ -116,7 +116,7 @@
                                             <p class="no-margin">Ihr Ansprechpartner:</p>
                                             <p class="cta-title">$SiteConfig.CtaContactFullName</p>
                                             <p>
-                                                <a class="cta-title" href="tel:+$SiteConfig.CtaContactPhone">
+                                                <a class="cta-title" href="tel:+$getPhoneNumberTel($SiteConfig.CtaContactPhone)">
                                                     <i class="fa-solid fa-phone"></i>
                                                     <span>$SiteConfig.CtaContactPhone</span>
                                                 </a>
@@ -202,7 +202,6 @@
 
 
         document.querySelectorAll('.gallery').forEach(gallery => {
-
             const lightbox = new PhotoSwipeLightbox({
                 gallery: '#' + gallery.id,
                 children: 'a',

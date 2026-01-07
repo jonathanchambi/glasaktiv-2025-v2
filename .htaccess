@@ -1,3 +1,12 @@
+# ===============================
+# HTTPS erzwingen (Live, nicht lokal)
+# ===============================
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -13,12 +22,3 @@
   # Alles andere → public/index.php
   RewriteRule ^(.*)$ public/index.php [L,QSA]
 </IfModule>
-
-# ===============================
-# Font Awesome / Webfonts Fix
-# ===============================
-
-<FilesMatch "\.(woff|woff2)$">
-    SetEnv no-gzip 1
-    SetEnv no-brotli 1
-</FilesMatch>

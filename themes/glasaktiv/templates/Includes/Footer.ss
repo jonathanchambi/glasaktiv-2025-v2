@@ -9,7 +9,7 @@
                     </a>
                 </div>
                 <div class="group margin-bottom-small">
-                    <a href="tel:+15551234567">
+                    <a href="tel:$getPhoneNumberTel('+49 (0)8123 989 220')">
                         <i class="fa-solid fa-phone-flip"></i>
                         <span class="right">+49 (0)8123 989 220</span>
                     </a>

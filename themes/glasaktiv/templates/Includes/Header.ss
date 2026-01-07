@@ -65,9 +65,11 @@
                 <% end_if %>
             <% else %>
                 <span class="header-breadcrumb">
-                    <a href="$baseURL">Home</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
+                    <% with $Home %>
+                        <a href="$Link">$MenuTitle</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
+                    <% end_with %>
                     <% if $Parent %>
-                        &nbsp;<a href="$Parent.Link">$Parent.Title</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
+                        &nbsp;<a href="$Parent.Link">$Parent.MenuTitle</a>&nbsp;<i class="fa-solid fa-angles-right"></i>
                     <% end_if %>
                     <span>$Title</span>
                 </span>

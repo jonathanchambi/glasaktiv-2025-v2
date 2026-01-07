@@ -296,5 +296,16 @@ namespace {
 
             return $paginatedList;
         }
+
+
+        public function getPhoneNumberTel($phone): string
+        {
+            if (!$phone) {
+                return '';
+            }
+
+            // Alles außer Zahlen und + entfernen
+            return preg_replace('/[^0-9+]/', '', $phone);
+        }
     }
 }
