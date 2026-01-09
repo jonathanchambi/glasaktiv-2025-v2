@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="$ContentLocale" id="$CurrentPageType">
+<html lang="$getBrowserLang" id="$CurrentPageType">
     <head>
         <% base_tag %>
 
@@ -150,8 +150,10 @@
                     </div>
                 <% end_if %>
             <% end_if %>
+            <% include Cookie %>
             <% include Footer %>
         </div>
+
     </body>
     <% if $ShowSlider %>
         <% if $SiteConfig.Partners %>
@@ -194,6 +196,22 @@
                 </script>
         <% end_if %>
     <% end_if %>
+
+    <!--
+    <script>
+        if (document.cookie.includes('cookie_consent=accepted')) {
+            (function(w,d,s,l,i){
+                w[l]=w[l]||[];
+                w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                    j=d.createElement(s),
+                    dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-XXXX');
+        }
+    </script>
 
     <script type="module">
         import PhotoSwipeLightbox from '/mycustomresourcesdir/themes/glasaktiv/js/photoswipe-lightbox.esm.js';

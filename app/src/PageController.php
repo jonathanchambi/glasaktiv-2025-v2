@@ -42,21 +42,7 @@ namespace {
         {
             parent::init();
 
-            $segments = explode('/', trim($_SERVER['REQUEST_URI'], '/'));
-            $urlLang = $segments[0] ?? null;
-
-            $browserLang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 0, 2);
-
-            $locales = [
-                'de' => 'de_DE',
-                'en' => 'en_US',
-                'fr' => 'fr_FR',
-                'es' => 'es_ES',
-            ];
-
-            $locale = $locales[$urlLang] ?? $locales[$browserLang] ?? 'de_DE';
-
-            i18n::set_locale($locale);
+            $this->setLanguageFromUrlOrBrowser();
 
             Requirements::css(
                 'mycustomresourcesdir/themes/glasaktiv/css/fonts.css',
@@ -76,6 +62,7 @@ namespace {
 
 
                 'mycustomresourcesdir/themes/glasaktiv/css/style.css',
+                'mycustomresourcesdir/themes/glasaktiv/css/cookie.css',
             ];
 
             Requirements::combine_files(
@@ -90,6 +77,9 @@ namespace {
                 //'mycustomresourcesdir/themes/glasaktiv/js/photoswipe-lightbox.esm.js',
                 //'mycustomresourcesdir/themes/glasaktiv/js/photoswipe-dynamic-caption-plugin.esm.min.js',
                 'mycustomresourcesdir/themes/glasaktiv/js/main.js',
+
+                'mycustomresourcesdir/themes/glasaktiv/js/contact.js',
+                'mycustomresourcesdir/themes/glasaktiv/js/cookie.js',
             ];
             Requirements::combine_files(
                 'combined.js', // Name der gebündelten Datei
@@ -306,6 +296,33 @@ namespace {
 
             // Alles außer Zahlen und + entfernen
             return preg_replace('/[^0-9+]/', '', $phone);
+        }
+
+        public function getBrowserLang(): string
+        {
+            return substr($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 0, 2) ?? 'de';
+        }
+
+        private function setLanguageFromUrlOrBrowser(): void
+        {
+            $browserLang = $this->getBrowserLang();
+            switch ($browserLang) {
+                case 'de':
+                    i18n::set_locale('de_DE');
+                    break;
+                case 'en':
+                    i18n::set_locale('en_US');
+                    break;
+                case 'fr':
+                    i18n::set_locale('fr_FR');
+                    break;
+                case 'es':
+                    i18n::set_locale('es_ES');
+                    break;
+                default:
+                    i18n::set_locale('de_DE');
+                    break;
+            }
         }
     }
 }

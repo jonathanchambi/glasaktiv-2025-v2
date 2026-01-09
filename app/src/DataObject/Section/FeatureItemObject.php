@@ -20,7 +20,7 @@ class FeatureItemObject extends DataObject
     private static $db = [
         'Title' => 'Varchar(255)',
         'Content' => 'Text',
-        //'IconClass' => 'Varchar(255)',
+        'IconSeoTitle' => 'Varchar(255)',
         'Sort' => 'Int'
     ];
 
@@ -47,6 +47,7 @@ class FeatureItemObject extends DataObject
 
         $titleField = TextField::create('Title', 'Titel');
         $contentField = TextareaField::create('Content', 'Inhalt');
+        $iconSeoTitle = TextField::create('IconSeoTitle', 'Alt Text / SEO-Titel');
         /*
         $iconField = TextField::create('IconClass', 'Icon auswählen')
             ->setDescription(
@@ -79,7 +80,8 @@ class FeatureItemObject extends DataObject
         $fields->addFieldsToTab('Root.Main', [
             $titleField,
             $contentField,
-            $dropdown
+            $dropdown,
+            $iconSeoTitle
         ]);
 
 
@@ -106,5 +108,6 @@ class FeatureItemObject extends DataObject
     private static $summary_fields = [
         'Title' => 'Titel',
         'Icon.Image.Name' => 'Icon',
+        'IconSeoTitle' => 'Alt Text / SEO-Titel'
     ];
 }

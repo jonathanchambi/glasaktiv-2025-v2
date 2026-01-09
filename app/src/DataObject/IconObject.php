@@ -46,13 +46,12 @@ class IconObject extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Sort', 'PageID', 'PageSectionObjectID', 'SiteConfigID']);
+        $fields->removeByName(['Sort', 'PageID', 'PageSectionObjectID', 'SiteConfigID', 'Title']);
 
         $uploadField = UploadField::create('Image', 'Bild');
         $uploadField->setFolderName('Uploads/Icon');
 
         $fields->removeByName('Sort');
-        $fields->addFieldToTab('Root.Main', TextField::create('Title', 'Alt Text / SEO-Titel'));
         $fields->addFieldToTab('Root.Main', $uploadField);
 
         /*$fields->addFieldToTab('Root.Main', DropdownField::create(
