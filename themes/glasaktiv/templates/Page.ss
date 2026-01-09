@@ -212,6 +212,7 @@
             })(window,document,'script','dataLayer','GTM-XXXX');
         }
     </script>
+    -->
 
     <script type="module">
         import PhotoSwipeLightbox from '/mycustomresourcesdir/themes/glasaktiv/js/photoswipe-lightbox.esm.js';
@@ -233,7 +234,6 @@
             lightbox.init();
         });
 
-/*
         // Alle Galerien auf der Seite
         document.querySelectorAll('#gallery-$ID').forEach((gallery) => {
             const lightbox = new PhotoSwipeLightbox({
@@ -245,6 +245,6 @@
 
             new PhotoSwipeDynamicCaption(lightbox, { type: 'auto' });
             lightbox.init();
-        });*/
+        });
     </script>
  </html>
